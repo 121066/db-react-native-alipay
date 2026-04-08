@@ -8,7 +8,7 @@
  * import { Alipay, AlipayResultStatus } from '@db-rn/react-native-alipay';
  *
  * // 设置 URL Scheme（iOS 必须）
- * Alipay.setScheme('alipay2021005143661696');
+ * Alipay.setScheme('alipayxxx');
  *
  * // 发起支付
  * const result = await Alipay.pay(orderInfo);
@@ -104,7 +104,7 @@ export const Alipay = {
    * @param scheme - URL Scheme，通常为 `alipay${appId}`
    *
    * @example
-   * Alipay.setScheme('alipay2021005143661696');
+   * Alipay.setScheme('alipay20');
    */
   setScheme(scheme: string): void {
     if (!AlipayNativeModule) {

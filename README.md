@@ -65,7 +65,7 @@ SIMULATOR=1 bundle exec pod install
 支付宝支付/授权完成后需要通过 URL Scheme 跳回 App，需在 Xcode 中配置：
 
 1. 打开 Xcode → 选择项目 Target → **Info** → **URL Types**
-2. 点击 **+** 添加一条，**URL Schemes** 填写 `alipay{你的支付宝AppId}`（例如 `alipay2021005143661696`）
+2. 点击 **+** 添加一条，**URL Schemes** 填写 `alipay{你的支付宝AppId}`（例如 `alipayxxx`）
 
 #### 配置 Info.plist（可选）
 

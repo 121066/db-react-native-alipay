@@ -80,7 +80,7 @@ export interface Spec extends TurboModule {
    * 需与 Info.plist 中配置的 URL Scheme 一致。
    * Android 端为空实现。
    *
-   * @param scheme - URL Scheme 字符串，如 'alipay2021005143661696'
+   * @param scheme - URL Scheme 字符串，如 'alipayxxx'
    */
   setAlipayScheme(scheme: string): void;
 
