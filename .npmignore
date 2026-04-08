@@ -1,0 +1,28 @@
+# Example app - 不需要发布到 npm
+example/
+
+# iOS build / CocoaPods cache
+ios/Pods/
+ios/build/
+
+# Android build
+android/build/
+
+# Dev files
+.DS_Store
+.idea
+.gradle
+.vscode
+.metro-health-check*
+node_modules/
+coverage/
+*.log
+
+# Git
+.git
+.gitignore
+
+# Lock files
+package-lock.json
+yarn.lock
+Gemfile.lock

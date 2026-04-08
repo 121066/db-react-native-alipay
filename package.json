@@ -1,39 +1,73 @@
 {
-  "name": "ReactNativeAlipay",
-  "version": "0.0.1",
-  "private": true,
+  "name": "@db-rn/react-native-alipay",
+  "version": "1.0.0",
+  "description": "React Native 支付宝 SDK 原生模块，支持支付、授权登录，兼容新架构 (TurboModule) 和旧架构 (Bridge)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src/",
+    "android/build.gradle",
+    "android/src/",
+    "ios/*.h",
+    "ios/*.m",
+    "ios/*.mm",
+    "react-native-alipay.podspec",
+    "react-native.config.js",
+    "README.md"
+  ],
   "scripts": {
-    "android": "react-native run-android",
-    "ios": "react-native run-ios",
-    "lint": "eslint .",
-    "start": "react-native start",
-    "test": "jest"
+    "prepack": "npm run validate",
+    "validate": "node -e \"const p=require('./package.json'); if(!p.version) { process.exit(1); } console.log('✅ Package validated: ' + p.name + '@' + p.version);\"",
+    "release": "npm publish --access public",
+    "release:dry": "npm publish --access public --dry-run",
+    "release:beta": "npm publish --access public --tag beta",
+    "release:patch": "npm version patch && npm publish --access public",
+    "release:minor": "npm version minor && npm publish --access public",
+    "release:major": "npm version major && npm publish --access public",
+    "example:install": "cd example && npm install",
+    "example:start": "cd example && npx react-native start",
+    "example:ios": "cd example && npx react-native run-ios",
+    "example:android": "cd example && npx react-native run-android"
   },
-  "dependencies": {
-    "react": "19.0.0",
-    "react-native": "0.78.3"
+  "keywords": [
+    "react-native",
+    "alipay",
+    "payment",
+    "支付宝",
+    "支付",
+    "authorization",
+    "turbomodule",
+    "native-module"
+  ],
+  "author": "am1210660",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/121066/db-react-native-alipay.git"
+  },
+  "bugs": {
+    "url": ""
+  },
+  "homepage": "",
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-native": ">=0.72.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.25.2",
-    "@babel/preset-env": "^7.25.3",
-    "@babel/runtime": "^7.25.0",
-    "@react-native-community/cli": "15.0.1",
-    "@react-native-community/cli-platform-android": "15.0.1",
-    "@react-native-community/cli-platform-ios": "15.0.1",
-    "@react-native/babel-preset": "0.78.3",
-    "@react-native/eslint-config": "0.78.3",
-    "@react-native/metro-config": "0.78.3",
-    "@react-native/typescript-config": "0.78.3",
-    "@types/jest": "^29.5.13",
-    "@types/react": "^19.0.0",
-    "@types/react-test-renderer": "^19.0.0",
-    "eslint": "^8.19.0",
-    "jest": "^29.6.3",
-    "prettier": "2.8.8",
-    "react-test-renderer": "19.0.0",
-    "typescript": "5.0.4"
+    "react": "19.0.0",
+    "react-native": "0.78.3",
+    "typescript": "5.0.4",
+    "@types/react": "^19.0.0"
   },
   "engines": {
     "node": ">=18"
+  },
+  "codegenConfig": {
+    "name": "AlipaySpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.reactnativealipay"
+    }
   }
 }
